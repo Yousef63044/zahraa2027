@@ -17,12 +17,25 @@ body{background:#fbf0ea;background-image:linear-gradient(180deg,#fdf8f3 0%,#fbea
 #sky i{position:absolute;font-style:normal;color:#c98aa3;opacity:.15;animation:rise linear infinite}
 @keyframes rise{from{transform:translateY(10vh)}to{transform:translateY(-112vh)}}
 
-/* ---- gate ---- */
-#gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;
- background:linear-gradient(180deg,#fdf8f3 0%,#fbeae4 45%,#f8dfe9 100%);perspective:900px;
- transition:opacity .6s ease .25s,visibility .6s ease .25s}
-#gate.gone{opacity:0;visibility:hidden}
-.gate-in{text-align:center;width:100%;max-width:330px}
+/* ---- intro screen ---- */
+#intro{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;
+ background:linear-gradient(180deg,#fdf8f3 0%,#fbeae4 45%,#f8dfe9 100%);
+ transition:opacity .7s ease .1s,visibility .7s ease .1s}
+#intro.gone{opacity:0;visibility:hidden}
+.in-in{text-align:center;width:100%;max-width:340px}
+.ourstory{font-family:Georgia,'Times New Roman','Noto Serif',serif;font-weight:400;font-size:48px;
+ line-height:1.1;letter-spacing:-.01em;color:#33221f;margin:0 0 16px}
+.ourstory em{font-style:italic;color:#a8375c}
+.in-sub{font-size:15.5px;line-height:1.95;color:#7d5f5f;margin:16px auto 0;max-width:290px}
+#startBtn{display:inline-block;margin:34px auto 0;padding:16px 30px;border:0;border-radius:999px;
+ background:#a8375c;color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:11.5px;
+ letter-spacing:.34em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 28px rgba(168,55,92,.30);
+ -webkit-tap-highlight-color:transparent;transition:transform .25s ease,box-shadow .25s ease}
+#startBtn:active{transform:translateY(1px) scale(.99);box-shadow:0 8px 20px rgba(168,55,92,.26)}
+/* ---- envelope section ---- */
+.envsec{position:relative;z-index:1;text-align:center;padding:34px 24px 12px;perspective:900px}
+.envline{opacity:0;transition:opacity .7s ease .5s;font-size:15px;color:#7d5f5f;margin:14px auto 0;max-width:270px}
+.envsec.open .envline{opacity:1}
 .kick{font-family:Georgia,'Times New Roman',serif;font-size:10.5px;line-height:1.6;letter-spacing:.42em;
  text-transform:uppercase;color:#bb9469;margin:0 0 14px;font-weight:400}
 .env{position:relative;width:232px;height:152px;margin:30px auto 26px;border-radius:14px;cursor:pointer;
@@ -38,10 +51,10 @@ body{background:#fbf0ea;background-image:linear-gradient(180deg,#fdf8f3 0%,#fbea
  box-shadow:0 6px 16px rgba(168,55,92,.35);transition:transform .5s ease,opacity .5s ease}
 .env .seal:after{content:"\2665"}
 .gate-txt{margin:0;font-size:15px;color:#7a5a5a;letter-spacing:.02em;transition:opacity .35s}
-#gate.opening .flap{transform:rotateX(178deg);opacity:.3}
-#gate.opening .seal{transform:scale(.6);opacity:0}
-#gate.opening .env{animation:none;transform:translateY(4px) scale(.96);opacity:.18}
-#gate.opening .gate-txt{opacity:0}
+.envsec.open .flap{transform:rotateX(178deg);opacity:.32}
+.envsec.open .seal{transform:scale(.6);opacity:0}
+.envsec.open .env{animation:none;transform:translateY(4px) scale(.98);opacity:.5;box-shadow:0 10px 24px rgba(168,55,92,.12)}
+.envsec.open .gate-txt{opacity:.45}
 
 /* ---- page ---- */
 #main{position:relative;z-index:1;opacity:0;transition:opacity .8s ease}
@@ -137,14 +150,12 @@ footer{padding:10px 24px 120px;text-align:center;font-size:12px;color:#ab8e8e;le
 <div id="err"></div>
 <div id="sky"></div>
 
-<div id="gate">
-  <div class="gate-in">
-    <p class="kick">A Letter For You</p>
-    <div class="env" id="envBtn" role="button" tabindex="0" aria-label="افتح الظرف">
-      <div class="flap"></div>
-      <div class="seal"></div>
-    </div>
-    <p class="gate-txt">دوس على الظرف</p>
+<div id="intro">
+  <div class="in-in">
+    <h1 class="ourstory">Our <em>Story</em></h1>
+    <p class="kick">A New Chapter, 2027</p>
+    <p class="in-sub">زهورتي، حكايتنا لسه في أولها.</p>
+    <button id="startBtn" type="button">Start Our Story</button>
   </div>
 </div>
 
@@ -156,6 +167,15 @@ footer{padding:10px 24px 120px;text-align:center;font-size:12px;color:#ab8e8e;le
     <p class="lead">من يوم ١٧ سبتمبر، وأنا حاسس إن في حاجة حلوة دخلت حياتي.</p>
     <div class="divider"></div>
     <div class="scroll">SCROLL<i></i></div>
+  </section>
+
+  <section class="envsec" id="envsec">
+    <div class="env" id="envBtn" role="button" tabindex="0" aria-label="افتح الظرف">
+      <div class="flap"></div>
+      <div class="seal"></div>
+    </div>
+    <p class="gate-txt">دوس على الظرف</p>
+    <p class="envline">خدي وقتك. أنا مش مستعجل.</p>
   </section>
 
   <section class="sec">
@@ -322,7 +342,9 @@ footer{padding:10px 24px 120px;text-align:center;font-size:12px;color:#ab8e8e;le
 
   var song=document.getElementById('song');
   var mus=document.getElementById('mus');
-  var gate=document.getElementById('gate');
+  var intro=document.getElementById('intro');
+  var startBtn=document.getElementById('startBtn');
+  var envsec=document.getElementById('envsec');
 
   function setBtn(on){
     mus.className=on?'':'off';
@@ -338,19 +360,19 @@ footer{padding:10px 24px 120px;text-align:center;font-size:12px;color:#ab8e8e;le
     }catch(e){ setBtn(false); }
   }
   var opened=false;
-  function openGate(){
-    if(opened||!gate) return;
+  function begin(){
+    if(opened) return;
     opened=true;
-    gate.className='opening';
+    if(intro) intro.className='gone';
+    document.body.className+=' open';
     setTimeout(start,260);
-    setTimeout(function(){
-      gate.className='gone';
-      document.body.className+=' open';
-    },700);
   }
-  if(gate){
-    gate.addEventListener('click',openGate,false);
-    gate.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' ') openGate(); },false);
+  if(startBtn) startBtn.addEventListener('click',begin,false);
+  if(intro) intro.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' ') begin(); },false);
+  function unfold(){ if(envsec) envsec.className='envsec open'; }
+  if(envsec){
+    envsec.addEventListener('click',unfold,false);
+    envsec.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' ') unfold(); },false);
   }
   if(mus){
     mus.addEventListener('click',function(ev){
